@@ -1,0 +1,97 @@
+<div class="container mt-4">
+  <h2 class="h3 mb-4">Agregar Nueva Reserva</h2>
+
+  <form #form="ngForm" (ngSubmit)="agregarReserva()" class="d-flex flex-column gap-3 mb-4">
+
+    <!-- CLIENTE -->
+    <input
+      type="text"
+      placeholder="Nombre del Cliente"
+      name="cliente"
+      [(ngModel)]="nuevaReserva.cliente"
+      required
+      minlength="3"
+      #cliente="ngModel"
+      class="form-control" />
+
+    <div class="text-danger small" *ngIf="(cliente.touched || form.submitted) && cliente.invalid">
+      <span *ngIf="cliente.errors?.['required']">El nombre del cliente es obligatorio.</span>
+      <span *ngIf="cliente.errors?.['minlength']">Debe tener al menos 3 caracteres.</span>
+    </div>
+
+    <!-- HABITACIÓN -->
+    <input
+      type="text"
+      placeholder="Número de Habitación"
+      name="habitacion"
+      [(ngModel)]="nuevaReserva.habitacion"
+      required
+      #habitacion="ngModel"
+      class="form-control" />
+
+    <div class="text-danger small" *ngIf="(habitacion.touched || form.submitted) && habitacion.invalid">
+      <span *ngIf="habitacion.errors?.['required']">El número de habitación es obligatorio.</span>
+    </div>
+
+    <!-- FECHA ENTRADA -->
+    <input
+      type="date"
+      placeholder="Fecha de Entrada"
+      name="fechaEntrada"
+      [(ngModel)]="nuevaReserva.fechaEntrada"
+      required
+      #fechaEntrada="ngModel"
+      class="form-control" />
+
+    <div class="text-danger small" *ngIf="(fechaEntrada.touched || form.submitted) && fechaEntrada.invalid">
+      <span *ngIf="fechaEntrada.errors?.['required']">La fecha de entrada es obligatoria.</span>
+    </div>
+
+    <!-- FECHA SALIDA -->
+    <input
+      type="date"
+      placeholder="Fecha de Salida"
+      name="fechaSalida"
+      [(ngModel)]="nuevaReserva.fechaSalida"
+      required
+      [min]="nuevaReserva.fechaEntrada"
+      #fechaSalida="ngModel"
+      class="form-control" />
+
+    <div class="text-danger small" *ngIf="(fechaSalida.touched || form.submitted) && fechaSalida.invalid">
+      <span *ngIf="fechaSalida.errors?.['required']">La fecha de salida es obligatoria.</span>
+      <span *ngIf="nuevaReserva.fechaSalida && nuevaReserva.fechaSalida <= nuevaReserva.fechaEntrada">
+        La fecha de salida debe ser posterior a la de entrada.
+      </span>
+    </div>
+
+    <!-- TOTAL -->
+    <input
+      type="number"
+      placeholder="Total a Pagar"
+      name="totalPago"
+      [(ngModel)]="nuevaReserva.totalPago"
+      required
+      min="1"
+      #totalPago="ngModel"
+      class="form-control" />
+
+    <div class="text-danger small" *ngIf="(totalPago.touched || form.submitted) && totalPago.invalid">
+      <span *ngIf="totalPago.errors?.['required']">El total es obligatorio.</span>
+      <span *ngIf="totalPago.errors?.['min']">El total debe ser mayor a 0.</span>
+    </div>
+
+    <!-- ALERTA GENERAL -->
+    <div class="alert alert-warning py-2" *ngIf="form.submitted && form.invalid">
+      Revisa los campos marcados en rojo antes de continuar.
+    </div>
+
+    <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+      Agregar Reserva
+    </button>
+  </form>
+
+  <div class="mt-3">
+    <a routerLink="/" class="btn btn-secondary">Volver a la lista de Reservas</a>
+  </div>
+</div>

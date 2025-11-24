@@ -1,0 +1,36 @@
+<div class="container mt-4">
+    
+<h2 class="h3 mb-4">
+    Detalle de la Reserva:
+</h2>
+
+<div *ngIf="reserva; else noData" class="mb-4">
+    <p class="mb-2">
+        <strong>Cliente:</strong> {{ reserva.cliente }}
+    </p>
+    <p class="mb-2">
+        <strong>Habitacion:</strong> {{ reserva.habitacion }}
+    </p>
+    <p class="mb-2">
+        <strong>Fecha de Entrada:</strong> {{ reserva.fechaEntrada }}
+    </p>
+    <p class="mb-2">
+        <strong>Fecha de Salida:</strong> {{ reserva.fechaSalida }}
+    </p>
+    <p class="mb-2">
+        <strong>Total:</strong> {{ reserva.totalPago }}
+    </p>
+    
+</div>
+
+<ng-template #noData >
+    <p>Reserva no encontrada.</p>
+
+</ng-template>
+
+<a routerLink="/" routerLinkActive="active" class="btn btn-secondary">
+    Volver a la lista de Reservas
+</a>
+
+
+</div>
